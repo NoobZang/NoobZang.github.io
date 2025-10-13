@@ -34,7 +34,7 @@
 <meta property="og:image" content="https://i.loli.net/2021/07/21/lDKW9A56QM4ERy3.jpg">
 <meta property="og:image" content="https://s2.loli.net/2023/03/07/ef2NlJUOBXDpb78.png">
 <meta property="article:published_time" content="2021-07-21T12:44:06.000Z">
-<meta property="article:modified_time" content="2023-03-07T01:36:52.823Z">
+<meta property="article:modified_time" content="2025-10-13T08:00:58.484Z">
 <meta property="article:author" content="Roadshop">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://i.loli.net/2021/07/21/lDKW9A56QM4ERy3.jpg">
@@ -318,7 +318,7 @@
 <li>在QEMU monitor界面中，输入<code>info pg</code>或<code>info mem</code>，<a target="_blank" rel="noopener" href="https://pdos.csail.mit.edu/6.828/2018/labguide.html">官网</a>有介绍<br>下面要用到的函数、宏定义主要在<code>kern/pmap.h</code>、<code>inc/memlayour.h</code>和<code>inc/mmu.h</code>中，建议仔细看这几个文件  </li>
 </ul>
 <h2 id="分页机制"><a href="#分页机制" class="headerlink" title="分页机制"></a>分页机制</h2><p>先记录一下分页机制。下图是<a target="_blank" rel="noopener" href="https://pdos.csail.mit.edu/6.828/2018/xv6/book-rev11.pdf">xv6 book</a> Chapter 2的一张图。<br><img src="https://i.loli.net/2021/07/21/lDKW9A56QM4ERy3.jpg" alt="6.828 lab2 page table.JPG"></p>
-<p>分页是对于虚拟地址的分页，虚拟地址一共有从<code>0</code>到<code>0xffffffff</code>共4GB的空间，而实际上物理上只有128MB的空间。下面要实现的函数中，输入进来的地址就是上图中的虚拟地址，被分为了三个部分，<code>Dir</code>、<code>Table</code>和<code>Offset</code>。<a target="_blank" rel="noopener" href="https://pdos.csail.mit.edu/6.828/2018/readings/i386/s05_02.htm">文档</a>中说，当前使用的<code>Page Direction</code>的地址存放在CR3寄存器，所以可以直接访问到<code>Page Direction</code>。<code>Dir</code>10位，当作索引，从<code>Page Direction</code>的1024项中得到相关的一项，如果该项存在（<code>PTE_P=1</code>），则此项的高20位是对应的<code>Page Table</code>的物理地址，在C代码中使用时要转换为虚拟地址（加上<code>KERNBASE</code>），得到<code>Page Table</code>的地址。类似地，<code>Table</code>10位，得到对应的项，检测是否存在，若存在，则高20位为对应的物理地址，加上<code>Offset</code>得到实际物理地址。<br>注意：</p>
+<p>分页是对于虚拟地址的分页，虚拟地址一共有从<code>0</code>到<code>0xffffffff</code>共4GB的空间，而实际上物理上只有128MB的空间。下面要实现的函数中，输入进来的地址就是上图中的虚拟地址，被分为了三个部分，<code>Dir</code>、<code>Table</code>和<code>Offset</code>。<a target="_blank" rel="noopener" href="https://pdos.csail.mit.edu/6.828/2018/readings/i386/s05_02.htm">文档</a>中说，当前使用的<code>Page Direction</code>的地址存放在CR3寄存器，所以可以直接访问到<code>Page Direction</code>。<code>Dir</code>10位，当作索引，从<code>Page Direction</code>的1024项中得到相关的一项，如果该项存在（<code>PTE_P=1</code>），则此项的高20位是对应的<code>Page Table</code>的物理地址，在代码中使用时要转换为虚拟地址（加上<code>KERNBASE</code>），得到<code>Page Table</code>的地址。类似地，<code>Table</code>10位，得到对应的项，检测是否存在，若存在，则高20位为对应的物理地址，加上<code>Offset</code>得到实际物理地址。<br>注意：</p>
 <ul>
 <li>每个<code>Page Direction</code>和<code>Page Table</code>都是1024项，每一项都是32位，即占用内存4byte*1k=4KB。所以在代码中，<code>kern_pgdir</code>是4KB的。如果某一项<code>Page Table</code>不存在，要分配空间时，使用的是<code>page_alloc()</code>函数，即分配了一页4KB。</li>
 <li><code>Page Table</code>中的每一项的高20位为地址，低12位为权限，所以对应的地址是4KB对齐的，意思就是只能记录0，4KB，8KB这样的地址，也就是<code>Page Table</code>中的每一项对应实际物理地址中的4KB。每一个<code>Page Table</code>有1024个这样的项，则对应4MB。<code>Page Direction</code>有1024个这样的<code>Page Table</code>，则共可以映射4GB的空间，和之前的是对应的。</li>
