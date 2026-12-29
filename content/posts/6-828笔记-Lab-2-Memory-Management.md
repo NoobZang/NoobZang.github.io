@@ -241,7 +241,7 @@ C语言中使用的地址是虚拟地址，经过段式分页得到线性地址�
 
 ## 分页机制
 先记录一下分页机制。下图是[xv6 book](https://pdos.csail.mit.edu/6.828/2018/xv6/book-rev11.pdf) Chapter 2的一张图。
-![6.828 lab2 page table.JPG](https://i.loli.net/2021/07/21/lDKW9A56QM4ERy3.jpg)
+![6.828 lab2 page table.JPG](/images/lDKW9A56QM4ERy3.jpg)
 
 分页是对于虚拟地址的分页，虚拟地址一共有从`0`到`0xffffffff`共4GB的空间，而实际上物理上只有128MB的空间。下面要实现的函数中，输入进来的地址就是上图中的虚拟地址，被分为了三个部分，`Dir`、`Table`和`Offset`。[文档](https://pdos.csail.mit.edu/6.828/2018/readings/i386/s05_02.htm)中说，当前使用的`Page Direction`的地址存放在CR3寄存器，所以可以直接访问到`Page Direction`。`Dir`10位，当作索引，从`Page Direction`的1024项中得到相关的一项，如果该项存在（`PTE_P=1`），则此项的高20位是对应的`Page Table`的物理地址，在代码中使用时要转换为虚拟地址（加上`KERNBASE`），得到`Page Table`的地址。类似地，`Table`10位，得到对应的项，检测是否存在，若存在，则高20位为对应的物理地址，加上`Offset`得到实际物理地址。  
 注意：
@@ -315,7 +315,7 @@ boot_map_region(kern_pgdir, KERNBASE, 0xffffffff-KERNBASE+1, 0, PTE_W);
 
 # 总结
 下面这幅图总结了这次Lab的大部分内容，其中，`kern_pgdir`的位置和[之前的](#figure1)不一样，应该是因为要完成Lab，在之前的基础上对内核里面添加了代码，所以内核部分占用地多了，所以`kern_pgdir`地址靠后了。
-![6.828 lab2 总结.jpg](https://s2.loli.net/2023/03/07/ef2NlJUOBXDpb78.png)
+![6.828 lab2 总结.jpg](/images/ef2NlJUOBXDpb78.png)
 ```
 (qemu) info pg
 VPN range     Entry         Flags        Physical page

@@ -92,14 +92,14 @@ struct Trapframe {
 } __attribute__((packed));
 ```
 然后的指令类似，把`env_tf`中的`es, ds`弹出到对应的寄存器，然后加8，跳过`tf_trapno`和`tf_err`。最后一条是`iret(interupt return)`。<span id="iret">`iret`</span>在权限变时（从内核态到用户态），弹出栈中的`eip, cs, eflags, esp, ss`到对应的寄存器；权限没变时，只弹`eip, cs, eflags`。`iret`执行完以后，对应的寄存器都是进程中保存的值了，最重要的是`cs:eip`和`ss:esp`，都指向了之前设置的用户程序的对应地址。再执行就开始执行用户程序了。  
-<span id="stack">![进入用户态.jpg](https://i.loli.net/2021/10/09/UpaoPnWGMLXhC9O.png)</span>
+<span id="stack">![进入用户态.jpg](/images/UpaoPnWGMLXhC9O.png)</span>
 
 
 ## 中断/异常
 在`kern/init.c`中，运行的是`user_hello`程序。程序会一直运行直到800b44位置的第一个`int    $0x30`指令。现在已经处于用户态，无法回到内核态。  
 中断和异常都是**受保护的控制权转移**，即让处理器不受用户态代码影响地从用户态切换到内核态。中断（interrupt）通常由处理器外部的异步事件（如外部设备I/O活动通知）引起。相反，异常（exception）是由当前运行的代码同步引起的，例如，由于被零除或无效的内存访问。为了保证这种控制权的转移是**受保护的**，所以在x86中，有以下两种机制共同达成这一目的：
 * 中断描述符表（The Interrupt Descriptor Table）：x86最多允许有256个不同的中断或者异常入口点进入内核，每个入口点具有不同的中断向量。中断向量是介于0和255之间的数字。不同的来源会生成不同的中断向量，如不同的设备、错误条件等。中断描述符表是在内核中的，格式如下：
-![IDT.jpg](https://i.loli.net/2021/10/09/fW2g7HD9o3GBwyi.jpg)
+![IDT.jpg](/images/fW2g7HD9o3GBwyi.jpg)
 其中最重要的是`Offset`和`Segment selector`，分别对应`eip`和`cs`寄存器，通过这两个就可以得到处理中断/异常的代码。
 * 任务状态段（The Task State Segment）：在进行中断响应前，要保存之前进程的状态，即各个寄存器的值。而为了避免受到用户代码的影响，所以把之前进程的寄存器的值保存在内核栈中。任务状态段的作用就是存储内核栈的信息包括`esp`和`ss`。其实`TSS`包括的内容很多，可以存储其他更多内容，但是在此操作系统里，只用了`esp0`和`ss0`两个内容，值分别为`KSTACKTOP`和`GD_KD`。`esp0`和`ss0`中的0代表最高特权级。  
 
@@ -117,7 +117,7 @@ x86处理器内部生成的所有同步异常都使用0到31之间的中断向�
 **3. 从用户态到内核态时，需要保存原来的栈的信息（`ss`和`esp`）。但是如果发生中断/异常时，已经处于内核态了，就不需要保存了，因为本来就在内核栈中，只需要`push old eflags, push old cs, push old eip`。这和[之前的](#iret)`iret`在不同权限转换情况下的处理是相对应的。**
 **4. 以上`push`的值和接下来操作系统`push`的值都是`push`到内核栈（以KSTACKTOP=0xf0000000为顶部，因为设置的`esp`就是这个地方）。**
 下面这张图说明了这几种情况：
-![中断异常的栈.jpg](https://i.loli.net/2021/10/09/Gmt3P51JLnuQVwe.jpg)
+![中断异常的栈.jpg](/images/Gmt3P51JLnuQVwe.jpg)
 
 以上是**处理器**的操作，此时`cs:eip`和`ss:esp`都指向内核空间，下一步是执行**操作系统**中中断/异常处理程序。其中，`ss`和`esp`是在`TSS`中定义的，而`TSS`是在`kern/trap.c/trap_init_percpu()`中定义的，`cs`和`eip`是在`kern/trapentry.S`和`kern/trap.c/trap_init()`中共同定义的。每种处理程序先`push 0`作为`error code`（如果处理器已经`push`了则不需要），然后`push`中断向量（0~255的数字，也就是[上图](#stack)中的`trapno`），然后跳转到`_alltraps`函数：
 ```

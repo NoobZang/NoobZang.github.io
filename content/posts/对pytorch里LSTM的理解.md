@@ -18,12 +18,12 @@ categories: 深度学习
 直接上两张图：
 
 &nbsp;  
-<div align=center><img src="https://i.loli.net/2021/07/21/RqxUkVQuWchOzwI.png" width="80%" height="80%"></div>
+<div align=center><img src="/images/RqxUkVQuWchOzwI.png" width="80%" height="80%"></div>
 <div align=center>图1</div>  
   
 &nbsp;  
 
-<div align=center><img src="https://i.loli.net/2021/07/21/ygCJ3UZ6pVRnX29.jpg" width="50%" height="50%"></div>  
+<div align=center><img src="/images/ygCJ3UZ6pVRnX29.jpg" width="50%" height="50%"></div>  
 <div align=center>图2</div>
 
 

@@ -158,7 +158,7 @@ envid = sys_exofork();
 所以需要让操作系统知道发生page fault时需要做什么。在这里，发生page fault时handler的操作过程是自定义的。要实现User-level page fault，整个操作流程如下：
 1. 进程使用`sys_page_alloc`系统调用为异常栈（User Exception Stack，异常栈还是属于用户空间，但是和正常栈区分开了）分配空间，使用`sys_env_set_pgfault_upcall()`系统调用为进程设置发生page fault时要转入执行的函数，并在同时设置`_pgfault_handler`，即真正的处理程序。
 2. 发生page fault时，在`kern/trap.c/page_fault_handler()`中在异常栈上建立一个`UTrapframe`结构，然后把当前进程的`eip`指向之前设置的`env_pgfault_upcall`，当前进程的`esp`指向刚刚设置的`UTrapframe`底部。这样就可以在异常栈上执行`env_pgfault_upcall`程序。
-![page fault.jpg](https://s2.loli.net/2022/01/10/vdqC4ymTZ2oLlKc.png)
+![page fault.jpg](/images/vdqC4ymTZ2oLlKc.png)
 3. 由于`env_pgfault_upcall`统一指向的是`lib/pfentry.S/_pgfault_upcall`，所以从这个汇编语言开始执行。在`_pgfault_upcall`中，调用`_pgfault_handler`，使用用户自己定义的处理程序处理，在此处理程序中，处理方法是自定义的。处理完成后，从**异常栈**直接返回到**正常用户栈**。  
 
 如果发生page fault的地址就在异常栈中，即处理page fault的程序运行时又递归地发生了page fault，则第2步中建立`UTrapframe`结构时顶部不是`UXSTACKTOP`，而是当前`esp`下面空一个字的位置。这样做是为了在递归page fault时，在后面第3步能够正常返回到正常用户栈。具体怎么返回的就不展开讲了，方法比较巧妙，算是一个trick。  

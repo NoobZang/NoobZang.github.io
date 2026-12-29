@@ -10,9 +10,9 @@ categories: 6.828
 * 磁盘读写文件时不是按照字节为单位的，而是按照sector为单位的。在JOS中，sector为512字节。操作系统分配以及使用磁盘是以block为单位的，在JOS中，block是4096字节，和内存管理中一页的大小是一样的，方便后续操作。
 * 文件系统一般会在磁盘中某个容易找到的地方放置superblocks，其中记录了block size, disk size等基本的信息。实际的操作系统中，会放置多份superblock以做冗余。但在此操作系统中，superblock只被放置在block 1的位置，也就是磁盘上4096字节开始的地方。而block 0的位置放置的是boot loader，分区表等信息。
 * 此操作系统用如下图的`File struct`来描述一个**文件**或**目录/文件夹**。在此结构中使用`f_type`来区分是文件还是目录。此结构只是描述文件的，而文件的具体内容存放在`f_direct`数组指向的block中。由于`f_direct`数组是固定大小的，大小超出此范围的文件由`f_indirect`管理。`f_indirect`指向一个block，在此4KB的block中以4字节为单位，共存储1024个值，每个值又指向一个block，所以`f_indirect`最大能容纳4KB\*1024=4MB大小的内容。而对于目录来讲，存放的具体数据是在此目录下的文件/目录的`File struct`，一个block最大可以存放4096 Bytes/256 Bytes(`File struct`的大小为256字节) = 16个`File struct`。 
-![file.png](https://pdos.csail.mit.edu/6.828/2018/labs/lab5/file.png)
+![file.png](/images/file.png)
 * 整体的磁盘空间划分如下。共N个block，从block 2开始的free block bitmap是以block为单位管理所有磁盘空间的，这个在后面会讲到。free block bitmap后面的内容就是放`File struct`以及具体的文件数据。
-![disk.png](https://pdos.csail.mit.edu/6.828/2018/labs/lab5/disk.png)
+![disk.png](/images/disk.png)
 
 # The File System
 ## The Block Cache
@@ -72,7 +72,7 @@ block bitmap是用来管理磁盘上的所有block的。共有3GB/4KB=786432个b
 
 这里主要讲一下3和6。  
 初始化进程栈的代码是Lab中提供了的，结合代码和《程序员的自我修养——链接、装载与库》第6章：可执行文件的装载与进程，弄懂了初始化栈是怎么进行的。在这里，对于一个新进程，输入的只有参数，也就是`argv`，共有`argc`个，每个都可以看成是字符串。假设共2个参数，分别为hello和12345，其字符串加一起是4字节对齐的，那么初始化后的栈如下：
-![初始栈空间.jpg](https://s2.loli.net/2022/03/18/A4ojBmUGaClz6be.png)
+![初始栈空间.jpg](/images/A4ojBmUGaClz6be.png)
 
 `esp`指向栈底，此位置放的是`argc`，也就是参数个数2。然后是`argv`数组的地址，也就是再往上4字节的地方。接下来分别是2个参数指针，指向参数的地址，这里已经用箭头标出来了。其中参数2的地址应该是上面黄色方块1的地址，只不过这里画不过去。两个参数指针结束后是一个0，后面就放的是参数字符串。《程序员的自我修养——链接、装载与库》中与这里有一点不一样，书中少了`argv`数组的地址，多了环境变量字符串和其对应的指针和后续的一个0。不过基本原理差不多。  
 此时设置了`esp`，还需要设置其他寄存器的值。比如设置`eip`为可执行文件的入口地址，在`kern/syscall.c/sys_env_set_trapframe()`设置`eflags`中的一些位。  
