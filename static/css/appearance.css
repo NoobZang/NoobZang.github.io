@@ -1,0 +1,80 @@
+.site-title { position: relative; }
+#appearance {
+  all: unset;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  color: #61564f;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+#appearance[hidden], #appearance .sun { display: none; }
+#appearance:hover { background: #88776a19; }
+#appearance:focus-visible { outline: 2px solid currentColor; }
+@media (max-width: 420px) {
+  #appearance { right: -10px; }
+  .site-title { font-size: min(1.8rem, 8vw); }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #dde2e7;
+  --muted: #a4afbc;
+  --accent: #a0c4de;
+  --edge: #404953;
+  --paper: #22262b;
+  color: var(--ink);
+  background-color: #171a1e;
+  position: relative;
+  min-height: 100%;
+}
+[data-theme="dark"] body {
+  background: transparent;
+  isolation: isolate;
+}
+[data-theme="dark"] body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/img/geometry2.png");
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: .47;
+  pointer-events: none;
+}
+[data-theme="dark"] .paper {
+  background: var(--paper);
+  border-color: #363e46;
+  box-shadow: 0 7px 40px #0005;
+}
+[data-theme="dark"] #appearance .sun { display: block; }
+[data-theme="dark"] #appearance .moon { display: none; }
+[data-theme="dark"] a { color: var(--ink); }
+[data-theme="dark"] :is(.site-title a, #appearance, .site-date-catalog, a:hover) { color: var(--accent); }
+[data-theme="dark"] .header-line { border-color: #708fa7; }
+[data-theme="dark"] :is(time, .posts-footer a) { color: var(--muted); }
+[data-theme="dark"] ::selection { color: #f4f9ff; background: #395873; }
+
+[data-theme="dark"] .markdown-body { color: var(--ink); }
+[data-theme="dark"] .markdown-body :is(h1,h2,h3,h4,h5,h6) {
+  color: #eff3f7;
+  border-color: var(--edge);
+}
+[data-theme="dark"] .markdown-body a { color: #a6ceea; }
+[data-theme="dark"] .markdown-body blockquote {
+  color: var(--muted);
+  border-color: #708fa7;
+}
+[data-theme="dark"] .markdown-body :is(tr, th, td) {
+  border-color: var(--edge);
+  background: transparent;
+}
+[data-theme="dark"] .markdown-body table tr:nth-child(2n) { background: #2a3037; }
+[data-theme="dark"] .markdown-body hr { background: var(--edge); }
+[data-theme="dark"] .post img { box-shadow: 0 2px 8px #0005; }

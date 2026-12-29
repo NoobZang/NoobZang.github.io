@@ -1,0 +1,10 @@
+{{ $html := .html }}
+{{/* Hexo accepted punctuation beside Chinese emphasis and continuation lists after code. */}}
+{{ if eq .name "6-828笔记-Lab-3-User-Environments" }}
+  {{ $html = replace $html "**步骤二中比较的" "<strong>步骤二中比较的" }}
+  {{ $html = replace $html "。**步骤二的比较" "。</strong>步骤二的比较" }}
+  {{ $html = replaceRE `<br>\n4\. (把值放进对应[^\n]+)<br>\n5\. (在<code>kern/syscall[^\n]+?)</p>` `</p><ol start="4"><li>$1</li><li>$2</li></ol>` $html }}
+{{ else if eq .name "cs144笔记" }}
+  {{ $html = replaceRE `<br>\n2\. (接收与发送[^\n]+)<br>\n3\. (超时重传[^\n]+)<br>\n4\. ([^\n]+?)</p>` `</p><ol start="2"><li>$1</li><li>$2</li><li>$3</li></ol>` $html }}
+{{ end }}
+{{ return $html }}

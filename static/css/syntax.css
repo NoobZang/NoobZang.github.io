@@ -1,0 +1,44 @@
+/* Shared colors for highlighted, plain and inline code. */
+.markdown-body {
+  --code-bg: #f2f5f8;
+  --code-edge: #d6dfe6;
+  --code-ink: #202e3d;
+  --keyword: #225886;
+  --function: #11645c;
+  --literal: #88491e;
+  --operator: #66486a;
+  --comment: #536775;
+}
+[data-theme="dark"] .markdown-body {
+  --code-bg: #12181f;
+  --code-edge: #3b4855;
+  --code-ink: #edf2f7;
+  --keyword: #9acdf7;
+  --function: #92dfcf;
+  --literal: #f2c690;
+  --operator: #d8c0df;
+  --comment: #acbdca;
+}
+.markdown-body :not(pre) > code {
+  background: var(--code-bg);
+  color: var(--keyword);
+}
+.markdown-body .highlight pre, .markdown-body pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-color: var(--code-edge);
+  font-size: .9em;
+  line-height: 1.6;
+  tab-size: 4;
+}
+.markdown-body pre code { color: inherit; background: transparent; }
+.chroma .line { display: flex; }
+.chroma .ge { font-style: italic; }
+.chroma .gs { font-weight: bold; }
+.chroma .err { text-decoration: underline wavy; }
+.chroma .hl { background: #779bbe20; }
+.chroma :is(.k,.kc,.kd,.kp,.kr,.kt,.kn,.no,.nt) { color: var(--keyword); }
+.chroma :is(.o,.ow,.se) { color: var(--operator); }
+.chroma :is(.na,.nc,.nd,.ne,.nf,.nx) { color: var(--function); }
+.chroma :is(.l,.m,.mb,.mf,.mh,.mi,.il,.mo,.ld,.s,.sa,.sb,.sc,.dl,.sd,.s2,.sh,.si,.sx,.sr,.s1,.ss) { color: var(--literal); }
+.chroma :is(.c,.ch,.cm,.c1,.cs,.cp,.cpf) { color: var(--comment); }

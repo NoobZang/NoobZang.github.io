@@ -1,0 +1,28 @@
+baseURL = "https://noobzang.github.io/"
+title = "ROADSHOP"
+theme = "techo"
+languageCode = "zh-CN"
+timeZone = "Asia/Shanghai"
+disablePathToLower = true
+disableKinds = ["taxonomy", "term", "section", "404"]
+[permalinks.page]
+  posts = "/:year/:month/:day/:filename/"
+[params.author]
+  name = "ROADSHOP"
+[[params.socials]]
+  name = "GitHub"
+  link = "https://github.com/NoobZang"
+[[params.socials]]
+  name = "Email"
+  link = "mailto:roadshop7@outlook.com"
+[[params.socials]]
+  name = "About"
+  link = "/about/"
+[markup.goldmark.renderer]
+  unsafe = true
+  hardWraps = true
+[markup.goldmark.extensions]
+  typographer = true
+[markup.highlight]
+  style = "monokailight"
+  noClasses = false

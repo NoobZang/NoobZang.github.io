@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+{{ partial "head.html" . }}
+<body>
+<main class="post Chinese"><div class="row">
+  <article class="paper col-xs-12 col-md-8 col-md-offset-2 col-lg-8 col-lg-offset-2">
+    {{ partial "header.html" . }}
+    <header class="post-header">
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{ if eq .Section "posts" }}
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+      {{ end }}
+    </header>
+    <div class="post-content markdown-body">
+      {{ $html := string .Content }}
+      {{/* Keep old Hexo read-more links at the original summary break. */}}
+      {{ if in .RawContent "<!--more-->" }}
+        {{ $intro := strings.TrimSpace (string .Summary) }}
+        {{ if and $intro (hasPrefix $html $intro) }}
+          {{ $html = replace $html $intro (printf "%s<span id=\"more\"></span>" $intro) 1 }}
+        {{ end }}
+      {{ end }}
+      {{ $html = partial "hexo-format.html" (dict "name" .File.ContentBaseName "html" $html) }}
+      {{ replace $html "href=\"https://noobzang.github.io/" "href=\"/" | safeHTML }}
+    </div>
+    <a class="back-home" href="/" aria-label="返回首页">←</a>
+    {{ partial "footer.html" . }}
+  </article>
+</div></main>
+</body>
+</html>

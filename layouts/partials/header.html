@@ -1,0 +1,18 @@
+<header>
+  <div class="signatures site-title"><a href="/">{{ site.Params.author.name }}</a>
+    <button id="appearance" type="button" aria-label="暗色模式" hidden>
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="moon"><path d="M19.9 14.9A8.5 8.5 0 0 1 9.1 4.1a8.5 8.5 0 1 0 10.8 10.8Z"/>
+          <path d="M17 3v5m-2.5-2.5h5M21 10v1"/></g>
+        <g class="sun"><circle cx="12" cy="12" r="4.4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
+  </div>
+  <div role="navigation" aria-label="主导航" class="row end-md center-xs site-items">
+    {{ range site.Params.socials }}
+    <div class="posts-footer-item"><a href="{{ .link }}"{{ if eq .name "GitHub" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a></div>
+    {{ end }}
+  </div>
+  <div class="header-line"></div>
+</header>

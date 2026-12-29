@@ -1,0 +1,31 @@
+body{font-family:"Bree Serif","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.paper{min-width:0}
+.header-line{border-top-width:3px}
+.posts-date{white-space:nowrap}
+.posts-title{overflow:visible;overflow-wrap:anywhere}
+.post-title{word-break:normal;overflow-wrap:anywhere;line-height:1.35}
+.post-header{margin:2rem 0}
+.post-header time{font-size:.95rem;color:#635d57}
+.markdown-body{font-family:inherit;overflow-wrap:anywhere}
+.markdown-body pre{overflow:auto;white-space:pre;line-height:1.55;}
+.markdown-body pre code{white-space:pre;word-break:normal;overflow-wrap:normal}
+.markdown-body :not(pre)>code{white-space:normal;overflow-wrap:anywhere}
+.markdown-body img{height:auto}
+.markdown-body table{display:block;overflow:auto}
+@media(max-width:760px){
+  html{font-size:17px}
+  body{margin:0 10px}
+  .paper{padding:1.25rem}
+  .site-title{text-align:center}
+  .site-items{gap:1.25rem}
+  .site-items .posts-footer-item{margin:0}
+  .post-line{display:grid;grid-template-columns:4.3rem 1fr;margin:1rem 0;line-height:1.5}
+  .post-line>div{max-width:none;padding:0;font-size:1rem}
+  .post-title{font-size:1.6rem}
+}
+.back-home{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-size:1.4rem;margin-block:-10px}
+.post-content > #more{position:absolute}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+.post-content [id] { scroll-margin-top: 1rem; }

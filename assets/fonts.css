@@ -1,0 +1,9 @@
+/* Bundle both faces in one cacheable stylesheet, without a second font request. */
+{{ range $file, $family := dict "BungeeShade" "Bungee Shade" "BreeSerif" "Bree Serif" }}
+{{ $font := resources.Get (printf "fonts/%s.woff2" $file) }}
+@font-face {
+  font-family: "{{ $family }}";
+  src: url("data:font/woff2;base64,{{ $font.Content | base64Encode }}") format("woff2");
+  font-display: block;
+}
+{{ end }}

@@ -1,0 +1,27 @@
+---
+aliases:
+  - /archives/
+  - /archives/2020/
+  - /archives/2020/11/
+  - /archives/2020/12/
+  - /archives/2021/
+  - /archives/2021/03/
+  - /archives/2021/04/
+  - /archives/2021/06/
+  - /archives/2021/07/
+  - /archives/2021/09/
+  - /archives/2021/10/
+  - /archives/2021/11/
+  - /archives/2022/
+  - /archives/2022/01/
+  - /archives/2022/03/
+  - /archives/2022/11/
+  - /archives/page/2/
+  - /categories/
+  - /categories/6-828/
+  - /categories/cs144/
+  - /categories/杂记/
+  - /categories/深度学习/
+  - /page/2/
+  - /tags/
+---

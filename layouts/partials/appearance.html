@@ -1,0 +1,43 @@
+<script>
+(() => {
+  const root = document.documentElement;
+  const storageKey = "roadshop-theme";
+  const url = new URL(location.href);
+  const valid = value => value === "dark" || value === "light";
+
+  function apply(value) {
+    root.dataset.theme = valid(value) ? value : "light";
+    const button = document.getElementById("appearance");
+    if (button) {
+      button.hidden = false;
+      button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    }
+  }
+  let preference;
+  function select(value) {
+    preference = value;
+    try { sessionStorage.setItem(storageKey, value); } catch {}
+    apply(value);
+  }
+  function restore() {
+    try { preference = sessionStorage.getItem(storageKey); } catch {}
+    apply(preference);
+  }
+
+  // Apply before paint. Preview links can select a theme, then leave a clean URL.
+  const requested = url.searchParams.get("theme");
+  if (valid(requested)) {
+    select(requested);
+    url.searchParams.delete("theme");
+    history.replaceState(history.state, "", url);
+  } else {
+    restore();
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    apply(preference);
+    document.getElementById("appearance").addEventListener("click", () =>
+      select(root.dataset.theme === "dark" ? "light" : "dark"));
+  });
+  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+})();
+</script>
